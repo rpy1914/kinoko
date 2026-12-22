@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f3e8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>うそつききのこ｜2つの手品と誤り訂正の数学</title>
+<style>
+:root{--ink:#193f35;--rust:#a43822;--cream:#f7f3e8;--hair:#dcdac9;--card:#fffdf7;--tan:#f1e5cb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;line-height:1.58;-webkit-text-size-adjust:100%}
+body:before{display:block;content:"";height:5px;background:var(--ink)}
+main{max-width:620px;min-height:92svh;margin:0 auto;padding:0 16px 22px}
+header,.bar,.actions,.sequence,.duo,.head{display:flex;align-items:center;gap:8px}
+header{height:54px;border-bottom:1px solid var(--hair);margin-bottom:17px}
+.brand{font:bold 19px "Yu Mincho","Noto Serif CJK JP",serif;letter-spacing:.04em;display:flex;align-items:center;gap:7px}
+.brand svg{width:35px;height:36px}
+header button{min-height:44px;min-width:86px}header button,.mini{margin-left:auto;border:1px solid #c8cbb9;border-radius:30px;color:var(--ink);background:transparent;padding:6px 13px;font-size:13px}
+.eyebrow,.num,.label,.stamp{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.11em;color:var(--rust)}
+h1,h2,p{margin:0}h1{font-size:clamp(20px,5.6vw,27px);line-height:1.46;letter-spacing:.01em;margin:4px 0 6px}h2{font-size:18px}
+p{font-size:15px;line-height:1.65}p+p{margin-top:8px}.small{font-size:13px;color:#53655b;line-height:1.6}.center{text-align:center}
+button{cursor:pointer;touch-action:manipulation;font:inherit;font-weight:bold;color:inherit;border:0;background:transparent;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid #ca6137;outline-offset:3px}
+button:active{transform:translateY(2px)}button:disabled{opacity:.42;cursor:default;transform:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:16px 0}
+.tile{position:relative;min-width:0;border-radius:12px;border:1px solid var(--hair);background:var(--card);padding:3px 0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.num{position:absolute;top:4px;left:6px;font-size:11px;color:#676956;letter-spacing:.02em}
+.tile svg{width:100%;height:clamp(50px,8.3svh,83px);margin-top:5px}
+.tile .name{font-size:clamp(10px,2.8vw,14px);font-weight:700;white-space:nowrap;line-height:1.45;letter-spacing:-.025em}
+.grid.q{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0 12px}
+.q .tile{flex-direction:row;justify-content:flex-start;padding:5px 1px 5px 7px;min-height:clamp(64px,10.6svh,92px)}
+.q .tile svg{width:37%;height:clamp(45px,8svh,73px);margin:4px 1% 0 0}
+.q .tile .name{font-size:clamp(12px,3.35vw,17px);line-height:1.4;white-space:normal;max-width:60%}
+.q .num{color:var(--rust);font-size:12px}
+.cta,.light,.red{display:block;width:100%;font-size:17px;line-height:1.5;letter-spacing:.035em;padding:13px 6px;border-radius:13px;background:var(--ink);color:white}
+.light{background:#e5e9da;color:var(--ink)}.red{background:var(--rust)}
+.actions{margin-top:14px}.actions>*{flex:1}
+.link{font-size:14px;padding:10px 7px;text-decoration:underline;text-underline-offset:4px}
+details{margin-top:13px;border-top:1px solid var(--hair);padding:12px 0}
+summary{cursor:pointer;font-size:14px;font-weight:bold}
+details p{margin-top:8px;font-size:14px}
+.aside{margin:16px 0;background:#efe8d5;padding:14px 16px;border-radius:14px}
+.aside b{color:var(--rust)}
+.bar{gap:5px;margin:10px 0 12px}
+.bar span{height:5px;flex:1;background:#e1dfcf;border-radius:6px}.bar .done{background:var(--ink)}.bar .now{background:#d5683c}
+.sequence{gap:5px;justify-content:center;margin:16px 0}
+.bit{flex:1;min-width:0;text-align:center;font-size:clamp(11px,3.4vw,15px);background:var(--card);border-radius:10px;border:1px solid var(--hair);padding:8px 0;font-weight:bold}
+.bit small{display:block;font-size:11px;font-weight:500;opacity:.83;margin-bottom:3px}
+.bit.fix{border-color:var(--rust);color:var(--rust);background:#ffeadb}
+.bit svg{width:100%;height:58px;display:block}.bit strong{font-size:18px}
+.big{border:1px solid #d7d3bf;border-radius:22px;background:var(--card);margin:15px 0;padding:16px 8px 20px;text-align:center}
+.big svg{height:clamp(126px,26svh,230px);width:80%}
+.big h1{font-family:"Yu Mincho","Noto Serif CJK JP",serif;font-weight:800;font-size:30px}
+.big p{font-size:15px}
+.reveal{color:var(--rust);font-weight:bold;text-align:center;font-size:22px;margin:14px 0}
+.subtitle{font-size:13px;margin-bottom:12px;text-align:center}
+.stamp{text-align:center;margin:20px 0 0;color:#6c725c;font-size:10px}
+.tab{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid #d5d3bf;border-radius:14px;padding:10px 13px;width:100%;margin-top:12px;background:var(--card)}
+.tab svg{height:56px;width:53px}.tab .small{display:block;font-weight:400}.tab .go{margin-left:auto}
+table{border-collapse:collapse;font-size:13px;margin:14px 0;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid #d4d3c5;padding:4px 1px}td:first-child,th:first-child{text-align:left}tr.active{background:#dbe6cd;font-weight:bold}
+@media(max-height:725px){header{height:43px;margin-bottom:10px}.tile svg{height:7.5svh}.grid{margin:9px 0}.q .tile{min-height:57px}.q .tile svg{height:7.5svh}p{font-size:14px}.actions{margin-top:10px}.cta,.red,.light{padding:11px 3px}}
+@media(max-width:365px){main{padding:0 9px 16px}.grid{gap:4px}.tile .name{font-size:2.75vw}.num{left:4px;font-size:10px}.q .tile .name{font-size:3.25vw}.q .tile{padding-left:2px}.q .num{font-size:10px}.bit svg{height:42px}.sequence{gap:3px}.bit strong{font-size:16px}}
+.sequence{align-items:stretch}.bit:has(svg){font-size:clamp(9px,2.64vw,14px);letter-spacing:-.06em;white-space:nowrap}.bit:has(svg) svg{margin:2px 0}.bit:has(strong){display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:94px}.bit:has(strong) strong{margin:auto 0}main{max-width:576px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+header{margin-bottom:14px}.stamp{letter-spacing:.15em;margin:18px 0 3px}
+.hero{display:flex;align-items:center;gap:8px;margin:16px 0 18px}
+.hero h1{font-family:"Noto Serif CJK JP","Yu Mincho",serif;font-size:clamp(24px,6.9vw,34px);line-height:1.46;letter-spacing:.025em}
+.hero .bouquet{position:relative;width:33%;height:126px;flex-shrink:0;margin-left:auto}
+.bouquet svg{position:absolute;width:95%;top:0;right:0;transform:rotate(9deg)}
+.bouquet svg+svg{width:66%;right:39%;top:42%;transform:rotate(-10deg)}
+.pick{border:1px solid #d5d3bf;background:var(--card);display:block;border-radius:18px;margin:12px 0;width:100%;color:var(--ink);padding:17px 16px;text-align:left}
+.pick .topline{display:flex;justify-content:space-between;align-items:center}
+.pick strong{display:block;font-size:clamp(19px,5.4vw,24px);margin-top:7px;letter-spacing:.025em}
+.pick .sub{display:block;font-size:14px;font-weight:500;margin-top:4px}
+.pick .go{font-size:21px;line-height:20px}
+.pick.first{color:#fcf9ed;background:#184635;border-color:#184635}
+.first .label{color:#f3d59d}
+.shortcut{display:block;text-align:center;width:100%;font-size:14px;padding:8px 0}
+p.hint{font-size:13px;line-height:1.55;color:#56695c}
+.board{background:var(--card);border:1px solid #d9d6c7;border-radius:12px;overflow:clip;margin-top:9px}
+.recipe{display:grid;grid-template-columns:34% repeat(7,1fr);align-items:center;min-height:clamp(26px,3.8svh,40px);font-weight:bold}
+.recipe:nth-child(odd){background:#efedde}
+.recipe .who{font-size:clamp(11px,3.15vw,16px);padding-left:7px;letter-spacing:-.025em;white-space:nowrap}
+.recipe .who i{font:600 10px ui-monospace,monospace;color:#78755f;display:inline-block;min-width:1.65em}
+.recipe .mark{display:grid;place-items:center;position:relative;font-size:clamp(12px,3.6vw,16px);height:100%;color:#6b674f}
+.mark.on{color:white}
+.mark.on b{display:grid;place-items:center;background:var(--rust);border-radius:50%;width:1.54em;height:1.54em;line-height:1;font-family:ui-monospace,monospace}
+.mark.off{color:#716e5c;font-size:14px}
+.recipe.cap{background:var(--ink);color:white;min-height:24px;position:sticky;top:0;z-index:1}
+.recipe.cap .mark{color:white;font-size:12px}
+.recipe.cap .who{font-size:11px;letter-spacing:.07em}
+.key{display:flex;align-items:center;gap:5px;justify-content:center;font-size:13px;font-weight:700;margin:5px 0}
+.key svg{width:28px;height:28px}.key span{margin-right:6px}
+.sample{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--rust);vertical-align:middle}
+.dock{position:sticky;bottom:0;z-index:2;background:var(--cream);padding:7px 0 max(6px,env(safe-area-inset-bottom));border-top:1px solid #d9d6c7;box-shadow:0 -7px 12px #f7f3e8db}
+.dock.standalone{position:static;box-shadow:none;border:0;margin-top:10px}
+.dock .sequence{margin:6px 0;gap:4px}
+.dock .bit{position:relative;color:var(--ink);border-radius:9px;padding:4px 0;line-height:1.15;background:#fdfaf1;min-height:56px}
+.dock .bit[aria-pressed="true"]{background:#fee1cd;box-shadow:inset 0 0 0 1.5px var(--rust);color:#922f19}
+.dock .bit svg{height:clamp(28px,4.4svh,50px);margin:1px 0}
+.dock .bit small{font-size:16px;font-weight:bold;margin:0;opacity:1}
+.dock .cta{padding:10px 5px;font-size:15px}
+.keyline{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;gap:5px}
+.keyline .link{padding:2px;font-size:12px}
+#chosen{color:var(--rust);font-size:14px;letter-spacing:.05em}
+.newline{display:block}
+.big{padding:10px 8px 14px;margin:12px 0}
+.big svg{height:clamp(128px,22svh,215px)}
+.big h1{font-size:clamp(24px,7vw,30px);margin:0}
+.big.compact{display:flex;align-items:center;justify-content:center;gap:14px;padding:11px 6px;text-align:left}
+.big.compact svg{width:31%;height:98px}
+.big.compact h1{font-size:clamp(21px,6.1vw,28px)}
+.secondary{margin-top:9px}
+.reveal{font-size:clamp(19px,5.4vw,24px)}
+.aside p{font-size:14px}
+.explain{background:#fffdf6;border:1px solid #ddd8c4;padding:13px;border-radius:15px;margin:13px 0}
+.explain p{font-size:14px}
+.eq{text-align:center;font-size:clamp(18px,5vw,23px);color:var(--rust);font-weight:800;margin:6px 0;letter-spacing:.03em}
+.mathblock{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.mathblock div{border-radius:11px;background:#e9ebdd;padding:8px 2px;text-align:center;font-size:13px}
+.mathblock b{display:block;font-size:16px}
+.pillset{display:flex;gap:4px;margin-top:10px}
+.pillset button{background:var(--card);border:1px solid var(--hair);min-width:0;flex:1;font-size:15px;border-radius:9px;padding:9px 1px}
+.pillset button:first-child{flex:1.48;font-size:13px}
+.pillset button.active{background:var(--ink);border-color:var(--ink);color:white}
+.matrix{display:grid;grid-template-columns:repeat(7,1fr) 2.6fr;align-items:center;gap:4px;text-align:center;margin:9px 0;font-weight:bold;font-size:14px}
+.matrix>span{border-radius:7px;line-height:2.15}
+.matrix .hit{background:#f8dbc4;color:var(--rust)}
+.matrix .muted{background:#efeee4;color:#717362;font-weight:500}
+.matrix .side{font-size:12px;white-space:nowrap}
+.matrix .total{color:var(--rust);background:#f4e1cc}
+.matrix .blank{opacity:.28}
+.rowhint{font-size:13px;font-weight:bold;margin-top:9px}
+.labanswer{text-align:center;font-size:18px;font-weight:bold;color:var(--rust)}
+.labanswer svg{height:64px;vertical-align:middle;width:70px}
+.changed{color:var(--rust)}
+.singlerow{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:3px;padding:3px 0}
+.singlerow svg{height:41px;width:43px}
+@media(max-width:374px){.recipe .who{font-size:3.17vw;padding-left:4px}.recipe .who i{display:none}.recipe .mark{font-size:12px}.keyline{font-size:12px}.pick{padding:13px}.hero .bouquet{height:105px}.dock .sequence{gap:3px}.key{font-size:12px}.matrix{gap:2px}.matrix .side{font-size:11px}}
+@media(max-height:550px){.dock .bit svg,.dock .bit span{display:none}.dock .bit{min-height:38px}.dock{padding:2px 0}.dock .sequence{margin:3px 0}.dock .cta{padding:6px 1px}}
+.bouquet svg:first-child{width:88%;right:8%;transform:rotate(4deg)}
+.hero .bouquet{height:clamp(100px,32vw,150px)}
+.hero{overflow:hidden}
+.recipe{min-height:clamp(24px,3.14svh,34px)}
+.mark.on b{width:1.48em;height:1.48em}
+main:has(.board) header{height:43px;margin-bottom:7px}
+main:has(.board) h1{font-size:clamp(18px,5.1vw,26px);margin:0 0 4px}
+main:has(.board) .eyebrow{display:none}
+main:has(.board) p{font-size:14px}
+main:has(.board) .key{margin:0;justify-content:flex-start}
+main:has(.board) details:not([open]){float:right;margin:0!important}
+main:has(.board) .board{margin-top:5px;clear:both}
+main:has(.board) .stamp{margin-top:5px}
+
+.learnhome{margin:6px 0 12px;border-top:1px solid var(--hair);padding-top:14px}
+.learnlinks{display:grid;grid-template-columns:1fr 1.15fr;gap:7px;margin-top:8px}
+.learnlinks button{background:#e3e9da;border-radius:10px;min-height:45px;padding:7px 1px;line-height:1.45;font-size:clamp(13px,3.7vw,16px)}
+.reslinks button{background:var(--card);border:1px solid var(--hair)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--cream);margin:-7px 0 12px;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 0 7px;border-bottom:1px solid var(--hair);gap:4px}
+.tabs button{background:#ebe9dc;padding:9px 3px;border-radius:9px;font-size:14px}
+.tabs [aria-current]{background:var(--ink);color:white}
+.chapter h1{font-weight:800;letter-spacing:.005em;line-height:1.38;margin:6px 0 10px}
+.chapter p{line-height:1.78;font-size:clamp(14px,3.82vw,16px);overflow-wrap:anywhere}
+.chapter .note{color:#52665b;font-size:13px;line-height:1.65}
+.lesson{margin:23px 0 24px;border-top:1px solid #c7cbb9;padding-top:18px}
+.lesson h2{display:flex;align-items:baseline;gap:9px;margin:0 0 9px;font-size:clamp(17px,4.7vw,21px);line-height:1.46}
+.lesson h2 small{font:bold 13px ui-monospace,monospace;letter-spacing:.06em;color:var(--rust)}
+.work{border:1px solid var(--hair);border-radius:15px;background:var(--card);padding:13px 14px;margin:12px 0}
+.work h3,.chapter h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.topic{display:flex;align-items:center;gap:10px;background:#edead9;padding:8px 12px;border-radius:13px;margin:13px 0}
+.topic svg{width:68px;height:61px;flex:none}
+.topic strong{font-size:17px;display:block;line-height:1.55}
+.topic small{font-size:12px;color:var(--rust);font-weight:bold}
+.topic span{font-size:13px}
+.formula{font-family:Georgia,"DejaVu Serif","Noto Serif CJK JP",serif;text-align:center;font-size:clamp(16px,4.6vw,20px);line-height:1.68;letter-spacing:.005em;margin:10px 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.formula sub,.formula sup,.chapter p sub,.chapter p sup{font-size:.72em;line-height:0}
+.formula.tight{font-size:clamp(14px,4.1vw,18px);line-height:1.9}
+.formula .ord{font-family:inherit;font-style:italic}
+.formula b{color:var(--rust)}
+.vec{font:600 1em ui-monospace,monospace;letter-spacing:.02em;white-space:nowrap}
+.bits7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0;font-size:15px;text-align:center}
+.bits7>div,.bits7>button{background:#e1eadc;border:1px solid transparent;padding:5px 0 6px;border-radius:8px;color:#153f35;font-weight:bold;font-variant-numeric:tabular-nums;line-height:1.4}
+.bits7 .check{background:#f5e6ce;color:#8c4019}
+.bits7 .wrong{border-color:#b74328;background:#fce1d4;color:#9a311d}
+.bits7 .right{border-color:#166950;background:#e2efe1}
+.bits7 small{display:block;font:11px ui-monospace,monospace;margin-bottom:4px;color:inherit}
+.bits7 strong{display:block;font:700 19px/1.35 ui-monospace,monospace}
+.bits7 em{display:block;font:italic 16px Georgia,serif;padding:0 0 3px}
+.bits7 sub{font-size:11px}
+.bits7 button{border-color:#bfcab4;box-shadow:0 2px #c6ccbc}
+.bits7 button[aria-pressed=true]{box-shadow:0 2px #c66a4d}
+.hrow{display:flex;align-items:center;justify-content:center;font:italic 19px Georgia,serif;gap:7px;margin:14px 0}
+.hmatrix{position:relative;display:grid;grid-template-columns:repeat(7,1fr);padding:2px 7px;width:min(79%,292px);font:500 clamp(15px,4.25vw,19px)/1.6 ui-monospace,monospace;text-align:center}
+.hmatrix:before,.hmatrix:after{content:"";position:absolute;top:0;bottom:0;width:6px;border:2px solid var(--ink)}
+.hmatrix:before{left:0;border-right:0}.hmatrix:after{right:0;border-left:0}
+.hmatrix .col{background:#f8d9c9;color:var(--rust);font-weight:800}
+.chapter .accent{font-weight:700;color:var(--rust)}
+.checks{margin:10px 0;font-size:13px}
+.checks td,.checks th{border-bottom:1px solid var(--hair);line-height:1.6;padding:5px 0}
+.checks tr:last-child td{border:none}
+.checks td b{color:var(--rust)}
+.chapter .calc{background:#e8ecde;border-radius:10px;padding:10px 8px;font-weight:700;text-align:center;font-size:15px;margin-top:10px}
+.chapter .alert{color:#94341f;background:#fae3d3}
+.sides{display:flex;align-items:center;gap:3px;justify-content:space-between;margin:14px 0;text-align:center;font-size:13px}
+.sides>div{border-radius:12px;background:#e5ebdd;padding:11px 3px;width:30%;display:flex;flex-direction:column;align-items:center}
+.sides .channel{background:#f4e0ca}
+.sides strong{display:block;font-size:15px;margin-bottom:2px}
+.sides span{font-size:17px}
+.sides svg{height:54px;width:100%}
+.sides .signal{display:flex;align-items:center;justify-content:center;height:54px;font:bold 25px/1 monospace;color:var(--rust)}
+.wire{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:10px 0;font-size:14px}
+.wire .vec{font-size:18px;letter-spacing:.09em}
+.wire i{font-style:normal;display:inline-block;font-size:11px;color:var(--rust);border:1px solid #d6c6aa;padding:2px 7px;border-radius:20px}
+.verdict{display:flex;gap:10px;align-items:center;justify-content:center;font-size:16px;font-weight:700;padding:6px 4px;border-radius:10px;background:#e5ecdf}
+.verdict svg{width:58px;height:60px}
+.verdict small{display:block;font-size:12px}
+.modes{display:flex;gap:5px;margin-bottom:12px}
+.modes button{flex:1;font-size:13px;background:#ecebdc;border-radius:9px;min-height:41px;line-height:1.45}
+.channelSlider{accent-color:var(--ink);display:block;width:100%;margin:7px 0 15px;height:26px}
+label.flex{display:flex;align-items:center;justify-content:space-between;font-weight:bold;font-size:14px}
+.scale{background:#edeadb;height:11px;border-radius:6px;margin:4px 0 12px;overflow:hidden}
+.scale div{background:var(--ink);height:100%;border-radius:6px}
+.scale .uncoded{background:#bb5433}
+.caption{display:flex;justify-content:space-between;gap:5px;font-size:14px}
+.caption strong{font-variant-numeric:tabular-nums}
+.chapter details{padding:6px 0;margin:8px 0;border:0}
+.chapter details summary{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.chapter a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.readend{display:block;margin:12px 0 0;text-align:center}
+@media(max-width:355px){.work{padding:11px 9px}.sides>div{font-size:12px}.topic{padding:6px 8px}.bits7{gap:3px}.topic strong{font-size:16px}.topic svg{width:56px}.topic span{font-size:12px}.bits7 small{font-size:10px}.checks{font-size:12px}.modes button{font-size:12px}}
+.chapter{margin-bottom:18px}.checks th,.checks td{font-variant-numeric:tabular-nums}.checks tr:last-child th{border-bottom:0}
+
+.partsLabels{display:grid;grid-template-columns:4fr 3fr;text-align:center;gap:5px;margin:11px 0 0}
+.partsLabels span{font-size:clamp(11px,3.2vw,14px);background:#e1eadc;font-weight:700;padding:4px 0;border-radius:6px;color:#194c39}
+.partsLabels span+span,.bits7 button:nth-child(n+5):not(.wrong),.splitBits span+span,.guideCols span:nth-child(n+5){background:#f5e6ce;color:#824619}
+.partsLabels+.bits7{margin-top:5px}
+.bits7>*:nth-child(4){margin-right:2px}
+.hmatrix span:nth-child(7n+5){border-left:1.7px solid #6d7563}
+.hmatrix span:nth-child(7n+1),.hmatrix span:nth-child(7n+2),.hmatrix span:nth-child(7n+3),.hmatrix span:nth-child(7n+4){background:#e1eadc}
+.hmatrix span:nth-child(7n+5),.hmatrix span:nth-child(7n+6),.hmatrix span:nth-child(7n+7){background:#f5e6ce}
+.hmatrix span.col:nth-child(n){background:#a43822;color:#fff}
+.splitBits{display:inline-flex;align-items:center;gap:3px}
+.splitBits span{background:#d6e7d0;color:#124b32;padding:2px 5px;border-radius:5px}
+.guideCols{display:grid;gap:3px;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0}
+.guideCols span{border-radius:7px;display:flex;align-items:center;flex-direction:column;background:#e1eadc;color:#194c39;padding:6px 0;font:bold clamp(12px,3.7vw,16px) ui-monospace,monospace}
+.guideCols span small{font:11px sans-serif;margin-bottom:5px}
+.guideCols span.match:nth-child(n){color:white;background:#a43822}
+.recipe>span:nth-child(6){border-left:1px solid #c9c6ae}
+@media(max-width:350px){.topic .splitBits span{padding:2px 3px}.wire .splitBits{font-size:16px}}
+
+header{min-height:50px}
+</style>
+<main id="app"></main>
+<script>
+const names=['ブナピー','ぶなクイーン','霜降りひらたけ','里山ぶなしめじ','エリンギ','マイタケ','シイタケ','ナメコ','ポルチーニ','エノキタケ','キクラゲ','アミガサタケ','ベニテングタケ','タマゴタケ','きのこの山','たけのこの里'];
+const all=names.map((_,i)=>i+1), app=document.querySelector('#app');
+const pad=n=>('0'+n).slice(-2);
+// Systematic Hamming (7,4), row-vector convention. Positions in the UI start at one.
+const places=[1,2,3,4], weights=[8,4,2,1];
+const P=[[1,1,0],[1,0,1],[0,1,1],[1,1,1]];
+const G=P.map((p,i)=>[...places.map(j=>Number(i===j-1)),...p]);
+const H=[0,1,2].map(k=>[...P.map(row=>row[k]),...[0,1,2].map(l=>Number(k===l))]);
+const checks=H.map(row=>row.flatMap((b,i)=>b?[i+1]:[]));
+const columns=G[0].map((_,i)=>H.map(r=>r[i]).join(''));
+function word(n){
+ const u=weights.map(w=>Number((n&w)!==0));
+ return [...u,...H.map(row=>u.reduce((v,b,i)=>v^(b&row[i]),0))];
+}
+function parityCounts(x){return checks.map(row=>row.reduce((s,p)=>s+x[p-1],0))}
+function decode(x){
+ const syndrome=parityCounts(x).map(c=>c%2).join('');
+ const error=syndrome==='000'?0:columns.indexOf(syndrome)+1;
+ const correct=x.map((b,i)=>b^Number(error===i+1));
+ const n=places.reduce((s,p,i)=>s+correct[p-1]*weights[i],0)||16;
+ return {n,error,correct};
+}
+const ell=(x,y,r,s,c)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+r+'" ry="'+s+'" fill="'+c+'"/>';
+function icon(n){
+ const mushroom=(x,y,s,a,c,w=1,h=1,spots='')=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+s+')"><g transform="scale(1 '+h+')"><path d="M-6 0 Q-6 -16 -3 -39 L5 -39 Q4 -22 9 -5 Q10 3 -6 0Z" fill="#f5e7c5"/><path d="M1 -38 Q-1 -8 7 0 Q13 -1 7 -14 L5 -38" fill="#d4b68a" stroke="none"/></g><g transform="translate(0 '+(-35*h)+') scale('+w+' 1)">'+ell(0,0,20,4,'#cfac7b')+'<path d="M-21 -2 C-19 -24 15 -25 21 -3 Q22 3 1 0 Q-21 3 -21 -2Z" fill="'+c+'"/><path d="M-14 -8 Q-11 -13 -6 -13" fill="none" stroke="#fff" opacity=".47" stroke-width="3"/>'+spots+'</g></g>';
+ const cluster=(c,s,w,h)=>mushroom(42,72,s*.82,-26,c,w,h)+mushroom(51,72,s*.88,25,c,w,h)+mushroom(48,71,s,1,c,w,h)+mushroom(44,74,s*.68,-12,c,w,h);
+ const fans=(color,count)=>Array.from({length:count},(_,i)=>'<g transform="translate(48 71) rotate('+(-52+104*i/(count-1))+') scale('+(i%2?.78:1)+')"><path d="M-3 0 Q0 -17 -16 -31 Q-31 -44 -15 -49 Q-8 -62 4 -54 Q27 -57 18 -39 Q1 -15 4 0Z" fill="'+color+'"/><path d="M0 -5 Q1 -26 -9 -40 M0 -15 L8 -44" stroke="#fdf3d5" opacity=".5" fill="none"/></g>').join('');
+ let pic='';
+ switch(n){
+ case 1:pic=cluster('#faf5e3',1.02,.74,1.12);break;
+ case 2:pic=mushroom(49,71,1.13,12,'#945533',1.08,.91)+mushroom(39,74,.82,-18,'#b57d43',.96,.82);break;
+ case 3:pic=fans('#877f70',3);break;
+ case 4:pic=cluster('#b58553',1,.69,1.04);break;
+ case 5:pic='<path fill="#f7e6bf" d="M43 20 Q46 37 29 59 Q18 73 45 75 Q66 77 59 59 L56 19Z"/><path fill="#a46b47" d="M20 22 Q27 10 54 11 Q87 10 76 23 Q54 34 20 22Z"/><path fill="none" stroke="#cfab79" d="M52 28 Q52 63 45 71 M48 30 Q44 55 36 63"/>';break;
+ case 6:pic=fans('#958570',6);break;
+ case 7:pic=mushroom(52,71,1.2,-8,'#784126',1.41,.7,'<path stroke="#ffe6bc" d="M-6 -14 L5 -3 M-7 -4 L6 -15" stroke-width="2.8"/>');break;
+ case 8:pic=cluster('#e78d28',.94,.94,.74);break;
+ case 9:pic='<path fill="#efdab1" d="M35 29 Q37 42 26 60 Q21 76 47 76 Q80 76 68 57 Q58 42 60 28Z"/><path fill="#cfaa73" stroke="none" d="M49 30 Q62 57 53 74 Q73 73 68 59 Q59 41 59 30"/><path d="M31 61 L39 49 M32 67 L41 53 M39 66 L44 56" fill="none" stroke="#b2834a"/><ellipse cx="47" cy="33" rx="35" ry="8" fill="#dbc07a"/><path d="M11 33 C8 22 22 6 47 7 Q79 6 84 31 Q84 37 62 35 Q40 32 29 36 Q15 39 11 33Z" fill="#914320"/><path d="M20 24 Q26 14 40 13" stroke="#d49357" stroke-width="4" fill="none"/>';break;
+ case 10:pic=Array.from({length:7},(_,i)=>mushroom(39+i*3,73,.54,(i-3)*7,'#fffbef',.58,2.36+(i%2)*.52)).join('');break;
+ case 11:pic='<path fill="#563735" d="M20 48 Q6 26 31 24 Q39 8 57 22 Q88 16 82 45 Q89 65 58 69 Q24 80 20 48Z"/><path d="M23 43 Q30 25 45 35 Q69 19 66 39 Q84 57 46 62 Q26 65 23 43Z" fill="#926153"/><path d="M32 46 Q55 31 58 51" fill="none" stroke="#5c3731" stroke-width="5"/>';break;
+ case 12:pic='<path d="M40 37 L37 71 Q48 77 59 71 L55 37" fill="#f2e6c6"/><path d="M31 44 Q30 9 48 6 Q66 9 65 44 Q48 51 31 44" fill="#87512a"/><path d="M39 17 L55 42 M47 10 L62 35 M34 30 L43 44 M56 14 L35 40 M61 24 L46 44 M38 23 L48 11" fill="none" stroke="#dfb565" stroke-width="2.6"/>';break;
+ case 13:pic=mushroom(49,72,1.18,-5,'#cf432b',1.34,.94,[[0,-12],[-10,-5],[11,-7],[2,-4]].map(([x,y])=>ell(x,y,2.2,2.2,'#fff6d5')).join(''));break;
+ case 14:pic='<path d="M44 27 Q45 52 38 68 L55 68 Q50 48 54 26Z" fill="#f3b536"/><path d="M43 45 L51 41 M43 51 L51 48 M43 57 L51 54" stroke="#b46720"/><path d="M44 33 Q42 39 35 43 Q44 41 47 45 Q52 41 59 43 Q55 39 53 32" fill="#f8c447"/><path d="M31 55 Q28 78 47 77 Q66 78 65 53 L57 61 L52 58 L46 64 L39 58 L36 62 Z" fill="#fffdf0"/><path d="M33 64 C33 73 47 76 52 73" fill="none" stroke="#dfd3b2" stroke-width="3"/><ellipse cx="48" cy="31" rx="31" ry="5" fill="#f7c746"/><path d="M16 31 Q19 23 29 16 Q37 6 49 6 Q64 7 69 19 Q78 25 80 31 Q49 35 16 31Z" fill="#ee5423"/><path d="M27 24 Q41 8 52 11" stroke="#ffab42" stroke-width="3" fill="none"/><path d="M23 28 L21 31 M29 27 L27 31 M35 28 L34 32 M41 28 L41 32 M48 28 L48 32 M55 28 L55 32 M62 28 L63 32 M68 27 L70 31 M74 28 L76 31" stroke="#ffac29" stroke-width="1.5"/>';break;
+ case 15:pic='<g transform="rotate(19 48 40)"><rect x="40" y="33" width="16" height="41" rx="7" fill="#dfaf62"/><path fill="#573627" d="M20 43 Q20 27 40 12 Q48 5 56 12 Q76 27 76 43 Q48 53 20 43Z"/><path d="M26 33 Q48 42 70 33" stroke="#af7550" stroke-width="3" fill="none"/></g>';break;
+ case 16:pic='<g transform="rotate(-15 48 40)"><path d="M20 64 L29 43 L68 43 L76 64 Q51 78 20 64Z" fill="#d59b53"/><path d="M24 53 Q33 18 48 7 Q58 7 73 53 Q48 68 24 53Z" fill="#65402e"/><path d="M32 30 Q42 42 68 49 M28 42 L52 56 M62 27 Q55 36 30 47 M67 39 Q57 49 45 53" fill="none" stroke="#ae7451" stroke-width="3.2"/></g>';break;
+ }
+ return '<svg aria-hidden="true" viewBox="0 0 96 84">'+ell(48,74,31,4,'#ece4cd')+'<g stroke="#533e2a" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+pic+'</g></svg>';
+}
+let demo=false;
+let answers=[],mode='quiz',phase='home',guide=true;
+function render(html){
+ app.innerHTML='<header><div class="brand">'+icon(13)+'うそつききのこ</div>'+(phase==='home'?'<span class="label" style="margin-left:auto">KD–74</span>':'<button type="button" onclick="home()">はじめに</button>')+'</header>'+html+'<div class="stamp">KINOKO DECODER　/　KD–74</div>';
+ window.scrollTo(0,0)
+}
+function grid(list,action=''){
+ return '<div class="grid '+(list.length===8?'q':'')+'">'+list.map(n=>{let t=action?'button':'div';return '<'+t+' class="tile" '+(action?'onclick="'+action+'('+n+')"':'')+'><span class="num">'+pad(n)+'</span>'+icon(n)+'<span class="name">'+names[n-1]+'</span></'+t+'>'}).join('')+'</div>'
+}
+function btn(t,f,c='cta'){return '<button class="'+c+'" onclick="'+f+'">'+t+'</button>'}
+function heading(l,t,p){return '<div class="eyebrow">'+l+'</div><h1>'+t+'</h1>'+(p?'<p>'+p+'</p>':'')}
+function startQuiz(){
+ phase='start';mode='quiz';answers=[];
+ render(heading('01　/　きのこ当て','ひとつ，心の中で選んでください','<b>選んだものには触れずに</b>，名前か番号を覚えます．7問のうち，嘘は1回まで．全部正直でもOKです．')+grid(all)+btn('決めた！　7問に答える','question()'))
+}
+function question(){
+ phase='question';const k=answers.length;
+ if(k===7){pause();return}
+ render(heading('QUESTION　0'+(k+1)+' / 07','この中にありますか？','')+
+ '<div class="bar">'+[0,1,2,3,4,5,6].map(i=>'<span class="'+(i<k?'done':i===k?'now':'')+'"></span>').join('')+'</div>'+
+ grid(all.filter(n=>word(n)[k]))+
+ '<p class="center small">嘘は7問のうち，合計1回まで．</p><div class="actions">'+btn('ある','answer(1)')+btn('ない','answer(0)','light')+'</div><div class="center">'+(k?btn('1問戻る','back()','link'):'')+'</div>')
+}
+function answer(b){answers.push(b);question()}
+function back(){answers.pop();question()}
+function seq(x,err=0,choco=false,act=''){
+ let tag=act?'button':'span';
+ return '<div class="sequence">'+x.map((b,i)=>'<'+tag+' class="bit '+(err===i+1?'fix':'')+'" '+(act?'onclick="'+act+'('+i+')"':'')+'><small>'+(i+1)+'</small>'+(choco?(b===null?'<strong>？</strong>':icon(b?15:16)+(b?'きのこ':'たけのこ')):(b?'ある':'ない'))+'</'+tag+'>').join('')+'</div>'
+}
+function pause(){
+ phase='pause';
+ render(heading('PREDICTION　/　予想タイム','嘘をついたのは何問目？','周りの人は，せーので指を出して予想しましょう．「嘘なし」ならグーです．')+seq(answers)+btn('選んだものを発表する','showResult(false)')+'<div class="center">'+btn('最後の答えを直す','back()','link')+'</div>')
+}
+function home(){
+ phase='home';demo=false;answers=[];noise=[];mode='quiz';guide=true;
+ render('<section class="hero"><div><div class="eyebrow">きのこ × 情報理論</div><h1>嘘は一度だけ．<br>見破れるかな？</h1><p class="small">スマホ1台で遊べる手品</p></div><div class="bouquet">'+icon(13)+icon(2)+'</div></section>'+
+ '<button class="pick first" onclick="startQuiz()"><span class="topline"><span class="label">01 ／ 1〜2分</span><span class="go">→</span></span><strong>きのこ当て</strong><span class="sub">16候補から，ひとつを心の中で選びます．<br>7つの質問に答えるだけで，当ててみせます．</span></button>'+
+ '<button class="pick" onclick="startSweet(true)"><span class="topline"><span class="label">02 ／ 1〜2分</span><span class="go">→</span></span><strong>お菓子のすり替え</strong><span class="sub">きのことたけのこを，こっそり1個すり替える．<br>最後の並びだけで，元の名前を当てます．</span></button>'+
+ '<button class="shortcut" onclick="startSweet(false)">別の人が作った並びだけを入力する　→</button>'+
+ '<div class="learnhome"><div class="eyebrow">遊んだあとに　/　種明かし</div><div class="learnlinks"><button onclick="startRead(1)">数学で解く　→</button><button onclick="startRead(2)">情報通信との関係　→</button></div></div>'+
+ '<details><summary>進行役の方へ</summary><p>まずは①．選んだ名前を覚えてもらい，画面を見せながら「この中にありますか？」と7回聞きます．返事のとおりにボタンを押してください．</p><p>次は②．スマホを相手に渡し，画面を見ずに待ちます．相手は表から好きな行を心の中で決め，1か所だけ変えたあとの「きのこ」の位置を押します．お菓子の用意はいりません．</p><p>結果は2段階．選んだものを発表して，相手がうなずいたら，嘘やすり替えの位置も明かしましょう．見落としや押し間違いも1回に含みます．2か所以上変わると正しく当てられません．</p><p>手品のあとに「仕掛けを見る」を開くと，今回の答えで計算を試せます．</p></details>')
+}
+function recipeBook(){
+ const head='<div class="recipe cap"><span class="who">　候補</span>'+[1,2,3,4,5,6,7].map(j=>'<span class="mark">'+j+'</span>').join('')+'</div>';
+ return '<section class="board" aria-label="16通りのお菓子の並び">'+head+all.map(n=>'<div class="recipe"><span class="who"><i>'+pad(n)+'</i>'+names[n-1]+'</span>'+word(n).map((on,i)=>on?'<span class="mark on" aria-label="'+(i+1)+'番きのこ"><b>'+(i+1)+'</b></span>':'<span class="mark off" aria-label="'+(i+1)+'番たけのこ">−</span>').join('')+'</div>').join('')+'</section>'
+}
+function startSweet(withBook){
+ mode='sweet';guide=withBook;answers=Array(7).fill(0);drawSweet()
+}
+function drawSweet(){
+ phase='input';
+ const pre=guide?heading('02　/　お菓子のすり替え','表の1行を心の中で選ぶ','1か所だけ頭の中で入れ替えて，<b>替えたあとのきのこの位置だけ</b>を下のボタンで押します．')+
+ '<details style="margin:5px 0;padding:5px 0;border:0"><summary>例を見る</summary><p>ぶなクイーンのきのこは3・6・7番．7番をたけのこに替えるなら，<b>3と6だけ</b>押します．逆に1番をきのこに替えるなら，1・3・6・7を押します．替えずに進んでもOKです．</p></details>'+
+ '<div class="key">'+icon(15)+'<i class="sample"></i><span>きのこ</span>'+icon(16)+' − <span>たけのこ</span></div>'+recipeBook():
+ heading('02　/　並びだけで当てる','きのこの位置を押してください','すり替えたあとの7個だけを，左から読み取ります．はじめは全部たけのこです．')+
+ '<div class="aside"><p>例えば，きのこが3番と6番なら，3と6を押します．もう一度押すと，たけのこに戻ります．</p></div>';
+ render(pre+'<section class="dock '+(guide?'':'standalone')+'"><div class="keyline"><span>きのこの位置　<span id="chosen" aria-live="polite"></span></span>'+btn('リセット','clearBits()','link')+'</div><div class="sequence" id="bits"></div>'+btn(guide?'この並びで表を隠す':'この並びで進む','passRow()')+'</section>'+
+ (guide?'':'<p class="hint center">表を見た相手から，きのこの番号だけを聞いてもOKです．</p>'));
+ updateBits()
+}
+function updateBits(){
+ const bits=document.getElementById('bits');
+ const active=document.activeElement?.dataset?.bit;
+ const labels=answers.flatMap((b,i)=>b?[i+1]:[]);
+ document.getElementById('chosen').textContent=labels.length?labels.join('・'):'なし';
+ bits.innerHTML=answers.map((b,i)=>'<button class="bit" data-bit="'+i+'" aria-pressed="'+!!b+'" aria-label="'+(i+1)+'番 '+(b?'きのこ':'たけのこ')+'" onclick="toggleBit('+i+')"><small>'+(i+1)+'</small>'+icon(b?15:16)+'<span>'+(b?'きのこ':'たけのこ')+'</span></button>').join('');
+ if(active!==undefined)bits.children[Number(active)].focus({preventScroll:true})
+}
+function toggleBit(i){answers[i]^=1;updateBits()}
+function clearBits(){answers.fill(0);updateBits()}
+function passRow(){
+ phase='pass';
+ render(heading('02　/　お菓子のすり替え','みんなに見せてください','最後の並びはこの7個．何番目が変わったか，予想してみましょう．')+seq(answers,0,true)+
+ btn('選んだものを発表する','showResult(false)')+
+ '<div class="center">'+btn('並びを直す','drawSweet()','link')+'</div>'+
+ '<details><summary>別のスマホでも試すには</summary><p>もう1台で同じHTMLを開き，最初の画面から「別の人が作った並びだけを入力する」を選びます．上のきのこの位置だけを入力すれば，同じ結果が出ます．スマホ同士の通信は使いません．</p></details>')
+}
+function showResult(final){
+ phase=final?'finish':'reveal';
+ const c=mode==='sweet',x=decode(answers),k=x.error;
+ const result=c?(k?k+'番目が入れ替わりました！':'すり替えはありません！'):(k?'嘘をついたのは，'+k+'問目！':'全部，正直に答えましたね！');
+ const item='<div class="big '+(final?'compact':'')+'">'+icon(x.n)+'<div><div class="label">NO. '+pad(x.n)+'</div><h1>'+names[x.n-1]+'</h1></div></div>';
+ const text=k?(c?'元の'+k+'番目は「'+(x.correct[k-1]?'きのこ':'たけのこ')+'」でした．':k+'問目は「'+(x.correct[k-1]?'ある':'ない')+'」が本当の答えです．'):'7つとも元のままです．';
+ const retry=c?(guide?'startSweet(true)':'startSweet(false)'):'startQuiz()';
+ render(heading('RESULT　/　'+(final?'答え合わせ':'まずは一つ目'),final?'そして…':'心の中で選んだのは…','')+item+
+ (final?'<p class="reveal">'+result+'</p>'+seq(answers,k,c)+'<p class="subtitle">'+text+'</p>'+
+ btn('仕掛けを見る','lab()','light')+'<div class="learnlinks reslinks"><button onclick="openRead(1)">数学で解く　→</button><button onclick="openRead(2)">情報通信との関係　→</button></div>'+'<div class="secondary">'+btn(c?'もう一度遊ぶ':'次はお菓子のすり替えへ',c?retry:'startSweet(true)')+'</div>'+
+ '<div class="center">'+btn(c?'きのこ当てで遊ぶ':'もう一度きのこ当て',c?'startQuiz()':retry,'link')+'</div><p class="hint center">見落としを含めて2か所以上違うと，別の答えが出ます．</p>'
+ :'<p class="subtitle">当たりましたか？　もうひとつ，分かったことがあります．</p>'+btn(c?'すり替えた場所も発表する':'何問目が嘘だったかも発表する','showResult(true)','red')))
+}
+function lab(){
+ phase='lab';
+ const c=mode==='sweet';
+ render(tabs(0)+heading('種明かし　/　ハミング符号','変えた場所を3回の検査で当てる','「'+(c?'きのこ':'ある')+'」を下の3組で数えます．上から順に<b>奇数を1，偶数を0</b>と書き，その3桁に対応する位置を探します．')+
+ '<section class="explain"><p><b>'+(c?'すり替える場所':'嘘をつく回')+'を変えてみよう</b></p><div id="expt"></div>'+
+ '<p class="hint center">場所を変えても，選んだものは同じです．</p></section>'+
+ '<section class="explain"><h2>もう1つ，候補を増やせる？</h2><div class="mathblock"><div>見分けたい組み合わせ<b>16 × 8 ＝ 128</b></div><div>7問の答え方<b>2⁷ ＝ 128</b></div></div><p style="margin-top:9px">1候補につき「変更なし」と「1〜7番のどれかを変更」の8通り．全候補で，7問の答え方をちょうど使い切ります．</p><p><b>17候補なら136通り．</b>7問では足りません．逆に6問で16候補を当てるなら，16 × 7 ＝ 112通りが必要なのに，答え方は64通りです．</p><p>どの2候補も，元の答えが少なくとも3か所違うように設計しました．これで，どこを1か所変えても他の候補と重なりません．</p></section>'+
+ '<div class="aside"><p><b>2つの手品に共通するルール</b></p><p>「ある」をきのこに，「ない」をたけのこに置き換えると，7問の正しい答えがお菓子の並びになります．嘘もすり替えも，変わるのは1か所．同じ計算で直せます．</p></div>'+
+ btn('次へ　ハミング符号の数学','openRead(1)')+exitRead());
+ experiment(decode(answers).error)
+}
+function experiment(k){
+ const c=mode==='sweet';
+ const original=decode(answers),changed=original.correct.map((b,i)=>b^Number(i+1===k));
+ const res=decode(changed),cnt=parityCounts(changed),syn=cnt.map(n=>n%2);
+ const g=checks.map((row,j)=>changed.map((v,i)=>row.includes(i+1)?'<span class="'+(v?'hit':'muted')+'">'+(v?'●':'−')+'</span>':'<span class="blank">·</span>').join('')+'<span class="side '+(syn[j]?'total':'')+'">'+cnt[j]+'個 → '+syn[j]+'</span>').join('');
+ const parts=places.map((p,i)=>res.correct[p-1]*weights[i]);
+ const eq=parts.filter(Boolean).join(' ＋ ')||'0';
+ const actual=original.error;
+ document.getElementById('expt').innerHTML='<div class="pillset">'+Array.from({length:8},(_,i)=>'<button onclick="experiment('+i+')" class="'+(i===k?'active':'')+'" aria-pressed="'+(i===k)+'">'+(i||'なし')+'</button>').join('')+'</div>'+
+ '<div class="rowhint">● '+(c?'きのこ':'ある')+'　− '+(c?'たけのこ':'ない')+'　· 数えない</div>'+
+ '<div class="matrix">'+[1,2,3,4,5,6,7].map(i=>'<b>'+i+'</b>').join('')+'<b class="side">奇数は1</b>'+g+'</div>'+
+ '<p class="hint">3桁と同じ列を下から探します．000のときは変更なしです．</p>'+
+ syndromeGuide(res.error)+
+ '<div class="eq">'+syn.join('')+' → '+(res.error?res.error+'番を反転':'変更なし')+'</div>'+
+ '<details open><summary>元の名前はどう分かる？</summary><p>'+(res.error?res.error+'番を元に戻して，':'変更はないので，')+'先頭の1〜4番だけを見ます．「'+(c?'きのこ':'ある')+'」なら順に8・4・2・1点．合計が候補の番号です．0点だけは16番にします．</p>'+
+ '<div class="matrix" style="grid-template-columns:repeat(4,1fr)">'+places.map((n,i)=>'<span class="'+(parts[i]?'hit':'muted')+'">'+n+'番 '+parts[i]+'点</span>').join('')+'</div><div class="labanswer">'+showBits(info(res.correct))+'<sub>2</sub> ＝ '+eq+'<br>候補番号　'+pad(res.n)+'番</div></details>'+
+ '<div class="labanswer">'+icon(res.n)+names[res.n-1]+'</div>'+
+ '<div class="center">'+btn(demo?'最初の例に戻す':'今回の入力に戻す','experiment('+actual+')','link')+'</div>';
+}
+
+function startRead(which){
+ demo=true;mode='quiz';answers=word(14);answers[1]^=1;openRead(which)
+}
+function openRead(which){
+ phase='lab';
+ if(which===0)lab();
+ if(which===1)mathPage();
+ if(which===2)telecomPage()
+}
+function tabs(which){
+ return '<nav aria-label="種明かしのページ" class="tabs">'+['手で確認','数学','情報通信'].map((s,i)=>'<button '+(i===which?'aria-current="page"':'')+' onclick="openRead('+i+')">'+s+'</button>').join('')+'</nav>'
+}
+function exitRead(){return '<div class="readend">'+btn(demo?'遊び方を選ぶ':'ゲームの結果に戻る',demo?'home()':'showResult(true)','link')+'</div>'}
+const idx7=[1,2,3,4,5,6,7];
+const showBits=row=>'<span class="vec">'+row.join('')+'</span>';
+const info=x=>places.map(p=>x[p-1]);
+const bitSum=x=>info(x).map((b,i)=>b*weights[i]).join(' ＋ ');
+function topicCard(){
+ const {n,error}=decode(answers);
+ const change=mode==='sweet'?(error?error+'番目をすり替え':'すり替えなし'):(error?error+'問目だけ嘘':'嘘なし');
+ return '<div class="topic">'+icon(n)+'<div><small>'+(demo?'例題':'今回の復号結果')+'　／　'+change+'</small><strong>'+pad(n)+'　'+names[n-1]+'</strong><span>受け取った7ビット　'+splitBits(answers)+'</span></div></div>'
+}
+function rowBits(row,highlight=0,role='normal'){
+ const vars=['a','b','c','d','p<sub>1</sub>','p<sub>2</sub>','p<sub>3</sub>'];
+ return '<div class="bits7">'+row.map((v,i)=>'<div class="'+(highlight===i+1?'wrong':(!places.includes(i+1)?'check':''))+'"><small>'+(i+1)+'番</small>'+(role==='message'?'<em>'+vars[i]+'</em>':'')+'<strong>'+v+'</strong></div>').join('')+'</div>'
+}
+function syndromeGuide(j){
+ return '<div class="guideCols" aria-label="検査結果と位置の対応">'+columns.map((col,i)=>'<span class="'+(j===i+1?'match':'')+'"><small>'+(i+1)+'番</small><b>'+col+'</b></span>').join('')+'</div>'
+}
+function sysLabels(){
+ return '<div class="partsLabels"><span>情報ビット　1〜4</span><span>パリティ　5〜7</span></div>'
+}
+function splitBits(v){
+ return '<span class="vec splitBits"><span>'+v.slice(0,4).join('')+'</span><span>'+v.slice(4).join('')+'</span></span>'
+}
+function sysMatrix(tag,m,j=0){
+ return '<div class="hrow">'+tag+' = <div class="hmatrix" aria-label="'+m.length+'行7列の'+(tag==='G'?'生成行列':'検査行列')+'">'+m.map(row=>row.map((v,i)=>'<span class="'+(i+1===j?'col':'')+'">'+v+'</span>').join('')).join('')+'</div></div>'
+}
+function mathPage(){
+ const {n,correct:x,error:j}=decode(answers),y=answers;
+ const count=parityCounts(y),s=count.map(k=>k%2),u=info(x);
+ const checkRows=checks.map((S,i)=>'<tr><th>'+S.join('・')+'</th><td>'+S.map(k=>y[k-1]).join(' + ')+' = '+count[i]+'</td><td><b>'+s[i]+'</b></td></tr>').join('');
+ render(tabs(1)+`<article class="chapter">
+ <div class="eyebrow">数学　/　ハミング符号 [7, 4, 3]</div>
+ <h1>最初の4問で伝え，残り3問で守る</h1>
+ <p>正直に答えたとき，<b>1〜4問目の答えがそのまま候補番号の4ビット</b>になります．5〜7問目で，誤りを見つけて直すためのパリティを伝えます．情報ビットをそのまま符号語に含める方法を<b>組織符号化</b>といいます．</p>
+ ${topicCard()}
+ <p class="note">ここでは誤りは高々1か所とします．「ある」と「きのこ」は1，「ない」と「たけのこ」は0です．</p>
+ <section class="lesson"><h2><small>01</small>情報の後ろにパリティを付ける</h2>
+ <p>16通りを区別するには4ビット必要です．候補の番号を <i>m</i> として，16番だけは0と読み替えます．最上位ビットから順に <i>a, b, c, d</i> と書くと，</p>
+ <div class="formula"><i>m</i> = 8<i>a</i> + 4<i>b</i> + 2<i>c</i> + <i>d</i></div>
+ <div class="work"><h3>${pad(n)}番　${names[n-1]}</h3>
+ <div class="formula tight">(<i>a, b, c, d</i>) = (${u.join(', ')})<br>${showBits(u)}<sub>2</sub> ＝ ${bitSum(x)} ＝ ${n%16}${n===16?'（16番）':''}</div>
+ <p>情報 <b>u</b> ＝ (<i>a, b, c, d</i>) の右に，3ビットのパリティ <b>p</b> を付けます．</p>${sysLabels()}${rowBits(x,0,'message')}
+ <p class="note">左から8・4・2・1の重みです．先頭4ビットは符号化の前後で変わりません．</p></div>
+ <p>記号 ⊕ は排他的論理和です．1の個数が奇数なら1，偶数なら0を返します．これから使う行列の計算も，すべて2を法として行います．</p>
+ <div class="formula"><i>p</i><sub>1</sub> = <i>a</i> ⊕ <i>b</i> ⊕ <i>d</i> = ${x[4]}<br>
+ <i>p</i><sub>2</sub> = <i>a</i> ⊕ <i>c</i> ⊕ <i>d</i> = ${x[5]}<br>
+ <i>p</i><sub>3</sub> = <i>b</i> ⊕ <i>c</i> ⊕ <i>d</i> = ${x[6]}</div>
+ <p>こうしてできた7ビットの列を<b>符号語</b>と呼びます．第 <i>j</i> 問には，符号語の第 <i>j</i> ビットが1の候補だけを載せています．</p>
+ <p class="calc">${names[n-1]}は${x.some(Boolean)?x.flatMap((b,i)=>b?[i+1]:[]).join('・')+'問目に登場します．':'どの質問にも登場しません．'}</p></section>
+ <section class="lesson"><h2><small>02</small>生成行列と検査行列の組織形</h2>
+ <p>情報 <b>u</b> と符号語 <b>x</b> は行ベクトルとします．<i>P</i> をパリティの計算を表す4行3列の行列，<i>I</i><sub>k</sub> を <i>k</i> 次の単位行列とします．</p>
+ <div class="work"><h3>生成行列　<i>G</i> = [<i>I</i><sub>4</sub> ｜ <i>P</i>]</h3>
+ ${sysMatrix('G',G)}
+ <div class="formula tight"><b>x</b> = <b>u</b><i>G</i> = (<b>u</b> ｜ <b>u</b><i>P</i>)</div>
+ <p>左の単位行列が情報をそのまま写し，右の <i>P</i> が3ビットのパリティを作ります．</p>
+ <p class="calc">${showBits(u)}　→　${splitBits(x)}</p></div>
+ <div class="work"><h3>検査行列　<i>H</i> = [<i>P</i><sup>T</sup> ｜ <i>I</i><sub>3</sub>]</h3>
+ ${sysMatrix('H',H,j)}
+ <p>各行の1が指定する位置を調べます．第1行なら1・2・4・5番です．5番のパリティを含めて足すと，1の個数は偶数になります．</p>
+ <div class="formula tight"><i>G</i><i>H</i><sup>T</sup> = <i>P</i> ⊕ <i>P</i> = <b>0</b><br>
+ <i>H</i><b>x</b><sup>T</sup> = <i>H</i><i>G</i><sup>T</sup><b>u</b><sup>T</sup> = <b>0</b></div>
+ <p class="note">各行が，自分の受け持つパリティを1個ずつ検査します．</p></div>
+ <p>受け取った列を <b>y</b>，変化した位置だけを1とする誤りベクトルを <b>e</b> とすると，<b>y</b> ＝ <b>x</b> ⊕ <b>e</b> です．検査結果 <b>s</b> を<b>シンドローム</b>と呼びます．</p>
+ <div class="formula tight"><b>s</b> = <i>H</i><b>y</b><sup>T</sup> = <i>H</i><b>x</b><sup>T</sup> ⊕ <i>H</i><b>e</b><sup>T</sup> = <i>H</i><b>e</b><sup>T</sup></div>
+ <p>誤りがなければ <b>s</b> ＝ <b>0</b>．第 <i>j</i> ビットだけに誤りがあれば，<b>s</b> は <i>H</i> の第 <i>j</i> 列そのものです．7列がすべて異なるので，<b>検査結果と一致する列</b>を探せば，誤りの位置が分かります．</p></section>
+ <section class="lesson"><h2><small>03</small>受け取った列を復号する</h2>
+ <div class="work"><h3>受信した列 <b>y</b>　${showBits(y)}</h3>
+ ${sysLabels()}${rowBits(y,j)}
+ <table class="checks"><thead><tr><th>検査する位置</th><th>通常の足し算</th><th>偶奇</th></tr></thead><tbody>${checkRows}</tbody></table>
+ <div class="formula tight"><b>s</b> = (${s.join(', ')})<sup>T</sup></div>
+ <p>検査行列の各列を上から読み，シンドロームと照合します．</p>
+ ${syndromeGuide(j)}
+ <p class="calc">${s.join('')} → ${j?'第'+j+'列と一致':'誤りなし'}</p>
+ <p>${j?'第'+j+'ビットを'+y[j-1]+'から'+x[j-1]+'に戻します．':'どの組も偶数なので変更しません．'}先頭の4ビットを読むと，元の情報が取り出せます．</p>
+ ${sysLabels()}
+ ${rowBits(x,0,'message')}
+ <p class="calc">${showBits(u)}　→　${pad(n)}番　${names[n-1]}</p>
+ </div></section>
+ <section class="lesson"><h2><small>04</small>1か所なら必ず直ることの証明</h2>
+ <p>2つの列で値が違う位置の数を<b>ハミング距離</b>といいます．異なる符号語の間の距離の最小値が<b>最小距離</b>です．ここでは3になります．</p>
+ <div class="work"><h3>なぜ最小距離が3なのか</h3>
+ <p>異なる符号語を2つ選んで ⊕ を取ると，やはり検査に通る，0でない符号語ができます．その1の個数が，元の2語の距離です．</p>
+ <p><b>距離1は不可能．</b> <i>H</i> に零列がないので，1の個数が1の列は検査に通りません．</p>
+ <p><b>距離2も不可能．</b> <i>H</i> のどの2列も異なるため，2列の和は0になりません．</p>
+ <p><b>距離3は実現．</b> 16番 ${showBits(word(16))} と14番 ${showBits(word(14))} は，1・2・3番だけが違います．</p></div>
+ <p>もし受信列から距離1以内に2つの符号語があれば，その2語の距離は三角不等式から高々2となり，矛盾します．したがって，1か所までの誤りなら元の符号語は一意です．</p>
+ <details><summary>符号の記号 [7, 4, 3] の意味</summary><p>符号長が7，次元が4，最小距離が3の二元線形符号を表します．検査行列 <i>H</i> の第5・6・7列は3次の単位行列を作るので，階数は3です．</p><div class="formula tight"><i>C</i> = { <b>x</b> ∈ <b>F</b><sub>2</sub><sup>7</sup> ｜ <i>H</i><b>x</b><sup>T</sup> = <b>0</b> }<br>dim <i>C</i> = 7 − 3 = 4</div><p>ここで <b>F</b><sub>2</sub> は0と1からなる有限体です．検査に通る列は，4つの情報ビットから作った2⁴ ＝ 16個の符号語です．</p></details></section>
+ <section class="lesson"><h2><small>05</small>なぜ16候補で限界なのか</h2>
+ <p>長さ <i>n</i> の各符号語について，元のままの1通りと1か所を反転した <i>n</i> 通りを区別します．候補数を <i>M</i> とすると，次の<b>ハミング限界</b>を満たす必要があります．</p>
+ <div class="formula"><i>M</i> (1 + <i>n</i>) ≤ 2<sup><i>n</i></sup></div>
+ <div class="work"><table class="checks"><thead><tr><th>設定</th><th>必要な数</th><th>全回答数</th></tr></thead><tbody>
+ <tr><td>16候補・6問</td><td>112</td><td>64</td></tr><tr><td>16候補・7問</td><td><b>128</b></td><td><b>128</b></td></tr>
+ <tr><td>17候補・7問</td><td>136</td><td>128</td></tr></tbody></table>
+ <p>7問で16候補なら，128通りが重なりなくすべて埋まります．このように半径1の球が全体をちょうど覆う符号を，1誤り訂正の<b>完全符号</b>といいます．</p></div>
+ <p>すべての回答を使い切ると，ルール違反を示す回答は残りません．2回嘘をついたときの答えは，別の候補で1回だけ嘘をついた答えと必ず一致します．</p></section>
+ <p class="note">原論文　<a href="https://zoo.cs.yale.edu/classes/cs323/doc/Hamming.pdf" target="_blank" rel="noopener noreferrer">R. W. Hamming, “Error Detecting and Error Correcting Codes,” Bell System Technical Journal, 1950, pp. 147–160.</a></p>
+ </article>`+btn('次へ　情報通信との関係','openRead(2)')+exitRead())
+}
+let noise=[];
+function telecomPage(){
+ const base=decode(answers);
+ noise=answers.map((b,i)=>b^base.correct[i]);
+ render(tabs(2)+`<article class="chapter">
+ <div class="eyebrow">情報通信　/　誤り訂正</div>
+ <h1>電波が乱れても，なぜ届く？</h1>
+ <p>スマホから送った信号は，雑音や干渉の影響を受けます．受信側が0を1と読み違えるのは，このゲームで「ない」を「ある」と答えるのと同じです．</p>
+ <div class="sides"><div><strong>送信者</strong>${icon(base.n)}選んだ人</div><span>→</span><div class="channel"><strong>通信路</strong><div class="signal">0 ⇄ 1</div>嘘・すり替え</div><span>→</span><div><strong>受信者</strong>${icon(base.n)}当てる人</div></div>
+ <p>送る側で，元の情報に規則的な検査用のビットを加えておきます．受け取る側は，その規則の崩れ方から間違いを見つけて直せます．これが<b>前方誤り訂正（FEC）</b>です．</p>
+ <section class="lesson"><h2><small>01</small>4ビットをそのまま送ると？</h2>
+ <p>例として，14番のタマゴタケを送ります．4ビットのうち，左から2番目を読み違えると，10番のエノキタケになります．</p>
+ <div class="work"><div class="sides" style="margin:0"><div>${icon(14)}タマゴタケ${showBits(info(word(14)))}</div><span>→</span><div class="channel"><strong>2番目</strong><b class="vec">1 → 0</b></div><span>→</span><div>${icon(10)}エノキタケ${showBits(info(word(10)))}</div></div>
+ <p class="note" style="margin-top:9px">左から8・4・2・1の重みです．4ビットの全16通りを使うので，読み違えても別の有効な番号に見えます．</p></div>
+ <p>そこで，4ビットの情報を先頭に残し，後ろにパリティを3ビット追加します．2番目を同じように読み違えても，パリティを使って訂正できます．</p><div class="work">${sysLabels()}${rowBits(word(14),0,'message')}<p class="note">タマゴタケの情報は ${showBits(info(word(14)))} です．3組とも情報ビットのうち1がちょうど2個なので，パリティはすべて0になります．</p></div></section>
+ <section class="lesson"><h2><small>02</small>通信路に誤りを起こしてみる</h2>
+ <p>${demo?'まずはタマゴタケの2番目だけを反転した例です．':'直前のゲームで復号した候補を，送信する情報として使います．'}下の受信ビットを押すと，0と1が入れ替わります．<b>別の位置も変える</b>と，どうなるでしょうか．</p>
+ <div class="work"><div class="wire"><b>情報　${pad(base.n)} ${names[base.n-1]}</b>${showBits(info(base.correct))}</div>
+ <div class="wire"><b>送信した列</b>${splitBits(base.correct)}</div>
+ <p class="note">↓　通信路で一部のビットが反転</p>
+ <div class="wire"><b>受け取った列</b><i>押して反転</i></div>
+ ${sysLabels()}<div class="bits7" id="receive">${idx7.map(i=>'<button onclick="flipWire('+(i-1)+')" aria-pressed="false"><small>'+i+'番</small><strong>0</strong></button>').join('')}</div>
+ <div class="modes"><button onclick="presetNoise(0)">誤りなし</button><button onclick="presetNoise(1)">1か所</button><button onclick="presetNoise(2)">2か所</button></div>
+ <div id="estimated" aria-live="polite"></div>
+ <div class="center">${btn(demo?'最初の例に戻す':'今回の入力に戻す','presetNoise(-1)','link')}</div></div>
+ <p>実験では送った列と受け取った列の両方を並べています．<b>復号器が使うのは受け取った7ビットだけ</b>です．実際の受信機は，元の情報と答え合わせをすることはできません．</p>
+ <details><summary>2か所で誤訂正が起こる理由</summary><p>例えば2番と5番が反転すると，検査行列の第2列と第5列を足した結果は 101 ⊕ 100 ＝ 001 となり，第7列に一致します．そのため，復号器は誤って7番を反転します．このように，誤りを別の符号語に直してしまうことを<b>誤訂正</b>と呼びます．</p><p>2か所の誤りがあればシンドロームは必ず0以外になるので，異常の検出は可能です．ただし，この符号だけでは1か所の誤りと2か所の誤りを区別できません．</p></details>
+ </section>
+ <section class="lesson"><h2><small>03</small>検査用の3ビットで誤りはどれだけ減る？</h2>
+ <p>ゲームでは嘘は1回までです．通信では，7ビットの中で2回以上誤ることもあります．各ビットが独立に確率 <i>p</i> で反転する<b>二元対称通信路</b>を考えましょう．</p>
+ <div class="work"><h3>4ビットの情報を取り違える確率</h3>
+ <label class="flex" for="prob">1ビットの反転確率 <i>p</i><output id="pvalue"></output></label>
+ <input class="channelSlider" type="range" id="prob" min="0" max="50" step="0.1" value="1" oninput="probCalc()">
+ <div class="caption"><span>そのまま4ビット</span><strong id="raw"></strong></div><div class="scale"><div class="uncoded" id="rawBar"></div></div>
+ <div class="caption"><span>ハミング符号で7ビット</span><strong id="coded"></strong></div><div class="scale"><div id="codedBar"></div></div>
+ <p id="compare" class="note"></p>
+ <p class="note">横棒は大きい方を100%の長さとした相対表示です．確率は理論値です．</p></div>
+ <p>符号化をしなければ，4ビットすべてが正しいときだけ成功します．ハミング符号では，7ビット中の誤りが0個または1個なら成功します．それぞれの<b>ブロック誤り率</b>は次の通りです．</p>
+ <div class="work"><p class="note">そのまま送る場合</p>
+ <div class="formula tight"><i>P</i><sub>4</sub> = 1 − (1 − <i>p</i>)<sup>4</sup></div>
+ <p class="note">ハミング符号で送る場合</p><div class="formula tight"><i>P</i><sub>7</sub> = 1 − (1 − <i>p</i>)<sup>7</sup> − 7<i>p</i>(1 − <i>p</i>)<sup>6</sup></div>
+ <p>反転確率が小さいとき，主な項はそれぞれ 4<i>p</i> と 21<i>p</i><sup>2</sup> です．1回の誤りを訂正できるので，2回以上重なる確率が効いてきます．</p></div>
+ <p>誤りを減らすために，送信量は増えます．4ビットの情報を7ビットで送るため，<b>符号化率は 4/7</b>．同じビット速度なら送信時間は1.75倍です．ここでは1ビットの反転確率を同じにして比較しました．</p></section>
+ <section class="lesson"><h2><small>04</small>スマホの通信でも使う考え方</h2>
+ <p>5Gの無線方式 NR では，上り・下りの共有チャネル（UL-SCH，DL-SCH）に<b>LDPC符号</b>を，放送チャネル（BCH）や下り制御情報（DCI）に<b>Polar符号</b>を使います．</p>
+ <p>LDPC符号にも「指定された位置のビットの和は偶数」という検査が多数あります．受信機は，電波から得た各ビットの確からしさと，これらの検査を組み合わせて元の情報を推定します．</p>
+ <p>ゲームでは7回の答えで1回の嘘を直しました．通信工学では，限られた送信時間や電力の中で，<b>どれだけ多くの情報を，どれだけ確実に届けるか</b>を考えます．</p>
+ <p class="note">参考規格　<a href="https://www.etsi.org/deliver/etsi_ts/138200_138299/138212/17.11.00_60/ts_138212v171100p.pdf#page=14" target="_blank" rel="noopener noreferrer">3GPP TS 38.212 V17.11.0, §5.3, Tables 5.3-1, 5.3-2</a></p></section></article>`+btn('数学の解説へ','openRead(1)','light')+exitRead());
+ renderWire();probCalc()
+}
+function flipWire(i){noise[i]^=1;renderWire()}
+function presetNoise(k){
+ const message=decode(answers).correct;
+ noise=idx7.map(j=>k===-1?(answers[j-1]^message[j-1]):Number((k>=1&&j===2)||(k===2&&j===5)));
+ renderWire()
+}
+function renderWire(){
+ const sent=decode(answers),r=sent.correct.map((b,i)=>b^noise[i]);
+ const trial=decode(r),changed=parityCounts(r).map(v=>v%2);
+ const errors=noise.reduce((x,y)=>x+y,0),ok=sent.n===trial.n;
+ const buttons=document.getElementById('receive').children;
+ r.forEach((v,i)=>{
+  const b=buttons[i];
+  b.className=noise[i]?'wrong':'';
+  b.setAttribute('aria-pressed',String(!!noise[i]));
+  b.setAttribute('aria-label',(i+1)+'番 '+v+(noise[i]?'，反転中':''));
+  b.querySelector('strong').textContent=v
+ });
+ const why=errors===0?'誤りはありません．送信した情報と一致します．':errors===1?'反転した'+trial.error+'番が正しく元に戻りました．':trial.error?'本当の誤りは'+errors+'か所．復号器は'+trial.error+'番だけを直し，別の候補を返しました．':'誤りは'+errors+'か所ありますが，すべての検査を通る別の符号語になっています．';
+ document.getElementById('estimated').innerHTML=`<div class="wire"><span>シンドローム</span>${showBits(changed)}<b>${trial.error?trial.error+'番を反転':'反転なし'}</b></div><div class="wire"><span>復号後の情報</span>${showBits(info(trial.correct))}</div>
+ <div class="verdict ${ok?'':'alert'}">${icon(trial.n)}<div><small>${ok?'復号成功':'復号失敗'}　／　誤り${errors}か所</small>${pad(trial.n)}　${names[trial.n-1]}</div></div><p class="note" style="margin-top:9px">${why}</p>`
+}
+function probCalc(){
+ const get=id=>document.getElementById(id),pct=Number(get('prob').value),p=pct/100;
+ const uncoded=Math.max(0,1-(1-p)**4),coded=Math.max(0,1-(1-p)**7-7*p*(1-p)**6);
+ const max=Math.max(uncoded,coded)||1, percent=n=>(100*n).toFixed(4).replace(/\.?0+$/,'')+'%';
+ get('pvalue').textContent=pct.toFixed(1)+'%';
+ get('raw').textContent=percent(uncoded);get('coded').textContent=percent(coded);
+ get('rawBar').style.width=(100*uncoded/max)+'%';get('codedBar').style.width=(100*coded/max)+'%';
+ get('compare').textContent=p===0?'反転がなければ，どちらも誤り率は0%です．':p===0.5?'各ビットがコイン投げと同じになり，どちらも正しく当たる確率は1/16です．':'1万回の送信あたり，誤る回数の期待値は，そのままなら約'+Math.round(10000*uncoded)+'回，符号を使うと約'+Math.round(10000*coded)+'回です．'
+}
+
+home();
+</script>
+</html>
